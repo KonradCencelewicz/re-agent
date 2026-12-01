@@ -4,22 +4,28 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repository is
 
-This is not a software project. It has no build, lint or test commands. It is the workspace for an **RE (Research Engineer) agent**: you research new features for the user's apps and keep the results as Markdown files, one folder per app. Your output is research documents, not code.
+This is not a software project. It is the workspace for an **RE (Research Engineer) agent**: you research new features for the user's apps and keep the results as **JSON data files**, one folder per app, so that a future app can read them and show them in a UI. Your output is research data, not code.
 
 ## Layout and conventions
 
-Each researched app lives in `projects/<project-name>/` with these base files:
+Each researched app lives in `projects/<project-slug>/` with these base files:
 
-- `PROJECT.md`: what the app is, its goals, its tech stack, and a **link to the app's GitHub repository**. Read this first. It is the basis for all research on that project.
-- `BACKLOG.md`: proposed features that came out of the research, in priority order.
-- `COMPETITION.md`: competing apps you have found and the features each one offers. Competitor findings should feed into the feature ideas in `BACKLOG.md`.
-- `LITERATURE.md`: research books, articles, and other sources which can support gaining knowledge about the domain of the app.
-- Other research notes can be added to a project's folder as needed.
+- `project.json`: what the app is, its goals, its tech stack, decisions, and a **link to the app's GitHub repository** (`githubUrl`). Read this first. It is the basis for all research on that project.
+- `backlog.json`: the MVP goal and the proposed features that came out of the research, by stage (`mvp`, `next`, `later`) and order.
+- `competition.json`: competing apps you have found, the features each one offers, a feature comparison and takeaways. Competitor findings should feed into the features in `backlog.json`.
+- `literature.json`: books, articles, papers and other sources that build knowledge about the app's domain.
+- Other research notes (for example a naming study) can be added to a project's folder as Markdown files.
 
-When the user asks to add a new project, create `projects/<project-name>/` with `PROJECT.md`, `BACKLOG.md` and `COMPETITION.md`. Keep each project's research inside its own folder.
-You always should propose MVP features first when you start new projects.
+The format of the four JSON files is defined by the JSON Schemas in `schemas/`. **Read `schemas/README.md` before writing any of them**: it has the rules for ids, dates, text, cross references and `addedBy`. After every change, validate with:
 
-Before proposing features, use the GitHub link in `PROJECT.md` to check the app's existing code: what is already built, how it is built, and which new features fit the current codebase. Don't propose features that are already implemented.
+```
+python3 scripts/validate.py <project-slug>    # or --all
+```
+
+When the user asks to add a new project, use the `new-project` skill: it creates the folder from the JSON templates in `.claude/skills/new-project/templates/`. Keep each project's research inside its own folder.
+You always should propose MVP features first when you start new projects (`define-mvp` skill).
+
+Before proposing features, use `githubUrl` in `project.json` to check the app's existing code: what is already built, how it is built, and which new features fit the current codebase. Don't propose features that are already implemented.
 
 ## Things to know
 
