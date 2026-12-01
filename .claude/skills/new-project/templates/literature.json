@@ -1,0 +1,7 @@
+{
+  "$schema": "../../schemas/literature.schema.json",
+  "schemaVersion": 1,
+  "project": "{{PROJECT_SLUG}}",
+  "lastUpdated": "{{DATE}}",
+  "sources": []
+}

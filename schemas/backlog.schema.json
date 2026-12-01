@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "backlog.schema.json",
+  "title": "Backlog",
+  "description": "Proposed features from the research. Stored as projects/<slug>/backlog.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "project", "lastUpdated", "mvpGoal", "features"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "project": { "$ref": "#/$defs/id", "description": "The project's slug." },
+    "lastUpdated": { "$ref": "#/$defs/date" },
+    "mvpGoal": {
+      "description": "What the MVP is for. null until the MVP is defined.",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["targetUser", "coreProblem", "coreLoop", "differentiator", "successSignal"],
+          "properties": {
+            "targetUser": { "$ref": "#/$defs/text" },
+            "coreProblem": { "$ref": "#/$defs/text" },
+            "coreLoop": { "$ref": "#/$defs/text" },
+            "differentiator": { "$ref": "#/$defs/text" },
+            "successSignal": { "$ref": "#/$defs/text" }
+          }
+        }
+      ]
+    },
+    "features": {
+      "type": "array",
+      "description": "All features in one list. Group by stage and sort by order to show them.",
+      "items": { "$ref": "#/$defs/feature" }
+    }
+  },
+  "$defs": {
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "text": { "type": "string", "minLength": 1 },
+    "sourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": ["competitor", "literature", "project", "user"],
+          "description": "competitor = an id in competition.json, literature = an id in literature.json, project = project.json, user = something the user said."
+        },
+        "id": { "$ref": "#/$defs/id", "description": "Required for competitor and literature." }
+      },
+      "if": { "properties": { "type": { "enum": ["competitor", "literature"] } } },
+      "then": { "required": ["type", "id"] }
+    },
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "title", "stage", "order", "description", "sources", "effort", "status", "dependsOn", "addedBy", "added", "updated"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "$ref": "#/$defs/text" },
+        "stage": { "enum": ["mvp", "next", "later"] },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Position within the stage. For mvp it is the build order, for next and later the priority."
+        },
+        "description": { "$ref": "#/$defs/text" },
+        "details": { "type": "array", "items": { "$ref": "#/$defs/text" }, "description": "Optional sub-points of the description." },
+        "why": { "$ref": "#/$defs/text", "description": "The user problem it solves. Required for mvp and next." },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" } },
+        "fitWithCodebase": { "$ref": "#/$defs/text", "description": "Required for mvp and next." },
+        "effort": { "enum": ["S", "M", "L", null] },
+        "status": { "enum": ["proposed", "accepted", "in-progress", "done", "rejected"] },
+        "dependsOn": { "type": "array", "items": { "$ref": "#/$defs/id" }, "description": "Ids of features this one builds on." },
+        "addedBy": { "enum": ["user", "claude"] },
+        "added": { "$ref": "#/$defs/date" },
+        "updated": { "$ref": "#/$defs/date" }
+      },
+      "if": { "properties": { "stage": { "enum": ["mvp", "next"] } } },
+      "then": { "required": ["why", "fitWithCodebase"], "properties": { "effort": { "enum": ["S", "M", "L"] } } }
+    }
+  }
+}

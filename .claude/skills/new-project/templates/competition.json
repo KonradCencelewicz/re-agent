@@ -1,0 +1,9 @@
+{
+  "$schema": "../../schemas/competition.schema.json",
+  "schemaVersion": 1,
+  "project": "{{PROJECT_SLUG}}",
+  "lastUpdated": "{{DATE}}",
+  "competitors": [],
+  "comparison": [],
+  "takeaways": []
+}

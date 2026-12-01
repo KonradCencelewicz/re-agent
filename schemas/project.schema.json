@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "project.schema.json",
+  "title": "Project",
+  "description": "What the app is: the basis for all research on the project. Stored as projects/<slug>/project.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema", "schemaVersion", "name", "slug", "githubUrl", "created", "lastUpdated",
+    "description", "targetUsers", "goals", "techStack", "currentState", "constraints", "decisions", "notes"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "name": { "type": "string", "minLength": 1, "description": "Display name, as the user writes it." },
+    "slug": { "$ref": "#/$defs/id", "description": "Folder name under projects/." },
+    "githubUrl": {
+      "type": ["string", "null"],
+      "format": "uri",
+      "description": "Link to the app's GitHub repository. null when there is no repository yet."
+    },
+    "created": { "$ref": "#/$defs/date" },
+    "lastUpdated": { "$ref": "#/$defs/date" },
+    "description": { "type": "string", "description": "What the app is and what problem it solves. Empty string when unknown." },
+    "targetUsers": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "goals": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "techStack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platforms", "languages", "frameworks", "dataStorage", "hosting", "notes"],
+      "properties": {
+        "platforms": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "languages": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "frameworks": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "dataStorage": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "hosting": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "notes": { "type": "array", "items": { "$ref": "#/$defs/text" } }
+      }
+    },
+    "currentState": { "type": "string", "description": "What is already built, based on the code. Empty string when unknown." },
+    "constraints": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "decisions": {
+      "type": "array",
+      "description": "Decisions made about the project, oldest first.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "topic", "decision", "decidedBy"],
+        "properties": {
+          "date": { "$ref": "#/$defs/date" },
+          "topic": { "$ref": "#/$defs/text", "description": "Short label, for example \"Platform\" or \"Name\"." },
+          "decision": { "$ref": "#/$defs/text" },
+          "reason": { "$ref": "#/$defs/text" },
+          "decidedBy": { "enum": ["user", "claude"] }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text"],
+        "properties": {
+          "date": { "$ref": "#/$defs/date" },
+          "text": { "$ref": "#/$defs/text" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "text": { "type": "string", "minLength": 1 }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schemas/backlog.schema.json",
+  "schemaVersion": 1,
+  "project": "{{PROJECT_SLUG}}",
+  "lastUpdated": "{{DATE}}",
+  "mvpGoal": null,
+  "features": []
+}

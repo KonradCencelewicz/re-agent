@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/project.schema.json",
+  "schemaVersion": 1,
+  "name": "{{PROJECT_NAME}}",
+  "slug": "{{PROJECT_SLUG}}",
+  "githubUrl": "{{GITHUB_URL}}",
+  "created": "{{DATE}}",
+  "lastUpdated": "{{DATE}}",
+  "description": "",
+  "targetUsers": [],
+  "goals": [],
+  "techStack": {
+    "platforms": [],
+    "languages": [],
+    "frameworks": [],
+    "dataStorage": [],
+    "hosting": [],
+    "notes": []
+  },
+  "currentState": "",
+  "constraints": [],
+  "decisions": [],
+  "notes": []
+}
