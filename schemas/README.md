@@ -10,7 +10,7 @@ The JSON Schemas in this folder are the contract between the skills that write t
 | `competition.json` | `competition.schema.json` | Competing apps, the feature comparison, takeaways |
 | `literature.json` | `literature.schema.json` | Books, articles, papers and other sources |
 
-Empty starting files are in `.claude/skills/new-project/templates/`. Other research notes (for example a naming study)
+Empty starting files are in `.agents/skills/new-project/templates/`. Other research notes (for example a naming study)
 can still be Markdown files in the project folder.
 
 ## Rules for writing the data

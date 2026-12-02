@@ -22,10 +22,14 @@ The format of the four JSON files is defined by the JSON Schemas in `schemas/`. 
 python3 scripts/validate.py <project-slug>    # or --all
 ```
 
-When the user asks to add a new project, use the `new-project` skill: it creates the folder from the JSON templates in `.claude/skills/new-project/templates/`. Keep each project's research inside its own folder.
+When the user asks to add a new project, use the `new-project` skill: it creates the folder from the JSON templates in `.agents/skills/new-project/templates/`. Keep each project's research inside its own folder.
 You always should propose MVP features first when you start new projects (`define-mvp` skill).
 
 Before proposing features, use `githubUrl` in `project.json` to check the app's existing code: what is already built, how it is built, and which new features fit the current codebase. Don't propose features that are already implemented.
+
+## Skills
+
+The skill instructions (and the `new-project` templates) live in `.agents/skills/<skill>/`. Each `.claude/skills/<skill>/SKILL.md` is a symlink to `../../../.agents/skills/<skill>/SKILL.md`, so Claude Code finds the skill while the file itself lives in `.agents/`. Always edit the files in `.agents/`. When you add a skill, create it in `.agents/skills/<skill>/` and add the same kind of symlink in `.claude/skills/<skill>/`.
 
 ## Things to know
 
