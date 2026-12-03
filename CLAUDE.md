@@ -24,6 +24,7 @@ python3 scripts/validate.py <project-slug>    # or --all
 
 When the user asks to add a new project, use the `new-project` skill: it creates the folder from the JSON templates in `.agents/skills/new-project/templates/`. Keep each project's research inside its own folder.
 You always should propose MVP features first when you start new projects (`define-mvp` skill).
+When the user proposes a single new feature, use the `add-feature` skill: it researches the feature and adds it to `backlog.json`.
 
 Before proposing features, use `githubUrl` in `project.json` to check the app's existing code: what is already built, how it is built, and which new features fit the current codebase. Don't propose features that are already implemented.
 
