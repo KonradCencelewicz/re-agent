@@ -58,3 +58,8 @@ python3 scripts/validate.py <project-slug>    # or --all
 Ask the agent to add a new project. It will create `projects/<project-slug>/` with the base files
 (`project.json`, `backlog.json`, `competition.json`, `literature.json`) from the templates, which you can then
 fill in or let the agent populate during research.
+
+## Removing a project
+
+Ask the agent to remove a project. It shows what will be deleted and asks you to confirm, then deletes
+`projects/<project-slug>/`. Because `projects/` is git-ignored, a removed project cannot be restored from git.

@@ -1,0 +1,1 @@
+../../../.agents/skills/remove-project/SKILL.md

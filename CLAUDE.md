@@ -22,7 +22,8 @@ The format of the four JSON files is defined by the JSON Schemas in `schemas/`. 
 python3 scripts/validate.py <project-slug>    # or --all
 ```
 
-When the user asks to add a new project, use the `new-project` skill: it creates the folder from the JSON templates in `.agents/skills/new-project/templates/`. Keep each project's research inside its own folder.
+When the user asks to add a new project, use the `new-project` skill: it always asks the user about the app first (a description is required; for other questions the user skips, Claude proposes answers), then creates the folder from the JSON templates in `.agents/skills/new-project/templates/`. Keep each project's research inside its own folder.
+When the user asks to remove a project, use the `remove-project` skill: it deletes `projects/<project-slug>/` only after the user confirms, because the research is not tracked by git and cannot be restored.
 You always should propose MVP features first when you start new projects (`define-mvp` skill).
 When the user proposes a single new feature, use the `add-feature` skill: it researches the feature and adds it to `backlog.json`.
 
