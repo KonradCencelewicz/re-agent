@@ -33,6 +33,8 @@ Before proposing features, use `githubUrl` in `project.json` to check the app's 
 
 The skill instructions (and the `new-project` templates) live in `.agents/skills/<skill>/`. Each `.claude/skills/<skill>/SKILL.md` is a symlink to `../../../.agents/skills/<skill>/SKILL.md`, so Claude Code finds the skill while the file itself lives in `.agents/`. Always edit the files in `.agents/`. When you add a skill, create it in `.agents/skills/<skill>/` and add the same kind of symlink in `.claude/skills/<skill>/`.
 
+Exception: skills that only work in Claude (because they need Claude-only tools) live directly in `.claude/skills/<skill>/SKILL.md`, as a real file with no copy in `.agents/`. So far this is only `design-feature`: it takes one feature from `backlog.json`, designs it in Claude Design as a page of the project's single design canvas (linked as `designUrl` in `project.json`; page id and name = the feature id), and adds the page's link to that feature's `designs` list in `backlog.json`.
+
 ## Things to know
 
 - **The contents of `projects/` are git-ignored on purpose** (only `projects/.gitkeep` is tracked). Research on specific apps stays local and is never pushed. Don't change `.gitignore` to track it.

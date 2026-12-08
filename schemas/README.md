@@ -33,6 +33,10 @@ can still be Markdown files in the project folder.
   - backlog `sources` point to a competitor id (`competition.json`), a literature id (`literature.json`),
     `project` (`project.json`) or `user` (something the user said).
   - backlog `dependsOn` lists ids of other features.
+  - project `designUrl` (optional) is the link to the project's one Claude Design canvas. Each designed feature
+    is a page of it, with the feature `id` as the page's id and name.
+  - backlog `designs` (optional) holds links to the feature's page: `<designUrl>#page-<feature-id>`. Only the
+    `design-feature` skill writes `designUrl` and `designs`.
   - comparison rows and takeaways use competitor ids.
 - **Sorting:** lists are stored in the order to show them (competitors by `order`, features by `stage` and then
   `order`). When you add or move an item, renumber `order` so it stays 1, 2, 3, ... within its group.

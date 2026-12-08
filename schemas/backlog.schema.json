@@ -76,6 +76,22 @@
         "effort": { "enum": ["S", "M", "L", null] },
         "status": { "enum": ["proposed", "accepted", "in-progress", "done", "rejected"] },
         "dependsOn": { "type": "array", "items": { "$ref": "#/$defs/id" }, "description": "Ids of features this one builds on." },
+        "designs": {
+          "type": "array",
+          "description": "Optional. Visual designs of this feature made in Claude Design, oldest first.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["url", "title", "added"],
+            "properties": {
+              "url": { "type": "string", "format": "uri", "description": "The design's claude.ai artifact link." },
+              "title": { "$ref": "#/$defs/text" },
+              "notes": { "$ref": "#/$defs/text", "description": "What the design shows: platform, screens and states." },
+              "added": { "$ref": "#/$defs/date" },
+              "updated": { "$ref": "#/$defs/date" }
+            }
+          }
+        },
         "addedBy": { "enum": ["user", "claude"] },
         "added": { "$ref": "#/$defs/date" },
         "updated": { "$ref": "#/$defs/date" }

@@ -19,6 +19,11 @@
       "format": "uri",
       "description": "Link to the app's GitHub repository. null when there is no repository yet."
     },
+    "designUrl": {
+      "type": ["string", "null"],
+      "format": "uri",
+      "description": "Optional. Link to the project's one Claude Design canvas: each designed feature is a page of it, named by the feature id. null until the first design is made."
+    },
     "created": { "$ref": "#/$defs/date" },
     "lastUpdated": { "$ref": "#/$defs/date" },
     "description": { "type": "string", "description": "What the app is and what problem it solves. Empty string when unknown." },

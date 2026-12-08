@@ -4,6 +4,7 @@
   "name": "{{PROJECT_NAME}}",
   "slug": "{{PROJECT_SLUG}}",
   "githubUrl": "{{GITHUB_URL}}",
+  "designUrl": null,
   "created": "{{DATE}}",
   "lastUpdated": "{{DATE}}",
   "description": "",
