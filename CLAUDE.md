@@ -14,8 +14,38 @@ Each researched app lives in `projects/<project-slug>/` with these base files:
 - `backlog.json`: the MVP goal and the proposed features that came out of the research, by stage (`mvp`, `next`, `later`) and order.
 - `competition.json`: competing apps you have found, the features each one offers, a feature comparison and takeaways. Competitor findings should feed into the features in `backlog.json`.
 - `literature.json`: books, articles, papers and other sources that build knowledge about the app's domain.
-- `design/` (optional, not part of the base files; created when a design skill first runs): the app's design system (for example `colors.md` and `tokens.css` from the `ux-color-palette` skill, and `logo/` plus `logo.md` from the `ux-logo` skill, which needs the palette first). Design results go here, never in a skill folder or the app's repo.
+- `design/` (optional, not part of the base files; created when a design skill first runs): the app's design system. Design results go here, never in a skill folder or the app's repo. See **Design folder** below.
 - Other research notes (for example a naming study) can be added to a project's folder as Markdown files.
+
+### Design folder
+
+Each design skill writes its own files in `projects/<project-slug>/design/`, and later skills build on earlier ones:
+colors come first, the logo uses only palette colors, and mockups use both.
+
+```
+design/
+├── colors.md              # ux-color-palette: roles, hex values per mode, usage rules, verified contrast table
+├── tokens.css             # ux-color-palette: CSS custom properties named by role (--color-primary, ...)
+├── logo.md                # ux-logo: concept, which file to use where, colors, clear space, min size, do/don't
+└── logo/                  # ux-logo
+    ├── logo.svg           # primary lockup, light backgrounds
+    ├── logo-dark.svg      # primary lockup, dark backgrounds
+    ├── logo-stacked.svg   # mark above wordmark, square spaces
+    ├── logo-mark.svg      # mark alone, light backgrounds (logo-mark-dark.svg: dark)
+    ├── logo-mono-*.svg    # one color: black and white
+    ├── favicon.svg        # mark simplified for 16 to 32 px
+    ├── app-icon.svg       # full square, 1024 viewBox
+    ├── preview.html       # every file on light, mid and dark backgrounds and at small sizes
+    ├── concepts/          # the proposals the user chose from (kept as a record) + preview.html
+    └── source/            # generator scripts for all SVGs + README.md (how to rebuild)
+```
+
+- Hex values are uppercase `#RRGGBB` and must match between `colors.md`, `tokens.css` and the logo files.
+  A new color is added through `ux-color-palette` first, never directly in a logo or mockup.
+- Change logo files by editing the scripts in `logo/source/` and rebuilding, not by hand-editing the SVGs.
+- Mockups are not stored here: they live in the project's Claude Design canvas (`designUrl` in `project.json`), made
+  by the `design-feature` skill, and use the colors from `tokens.css` and the logo from `logo/`.
+- Decisions such as the chosen palette or logo are also recorded in `project.json` `decisions`.
 
 The format of the four JSON files is defined by the JSON Schemas in `schemas/`. **Read `schemas/README.md` before writing any of them**: it has the rules for ids, dates, text, cross references and `addedBy`. After every change, validate with:
 

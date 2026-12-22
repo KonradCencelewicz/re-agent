@@ -29,6 +29,7 @@ re-agent/
     │   ├── backlog.json      # MVP goal and researched features (mvp / next / later)
     │   ├── competition.json  # competing apps, feature comparison, takeaways
     │   ├── literature.json   # books, articles, papers about the domain
+    │   ├── design/           # optional: color palette, logo (see "Design" below)
     │   └── ...               # other research notes for this project (Markdown)
     └── <project-b>/
         └── ...
@@ -42,6 +43,7 @@ re-agent/
 - **`backlog.json`** – the MVP goal and the proposed features resulting from the research.
 - **`competition.json`** – competing apps found by the agent, the features each one offers, and a comparison.
 - **`literature.json`** – books, articles, papers and other sources that build knowledge about the app's domain.
+- **`design/`** – optional; the app's design system (color palette, logo), created by the design skills.
 - Additional files (research notes, etc.) can be added per project as needed.
 
 ## Data format
@@ -52,6 +54,32 @@ The format of each file is defined in `schemas/*.schema.json`, and `schemas/READ
 ```
 python3 scripts/validate.py <project-slug>    # or --all
 ```
+
+## Design
+
+The agent can also build a project's visual identity. Each step builds on the one before:
+
+1. **Color palette** (`ux-color-palette`): proposes 3 palettes, then expands the chosen one into roles for light
+   and dark mode with verified WCAG contrast.
+2. **Logo** (`ux-logo`): uses only the palette's colors, proposes 3 SVG concepts, then makes the full logo set.
+3. **Mockups** (`design-feature`, Claude only): designs backlog features as pages of the project's Claude Design
+   canvas (linked as `designUrl` in `project.json`), using the palette and the logo.
+
+Results are stored in `projects/<project-slug>/design/`:
+
+```
+design/
+├── colors.md         # palette: roles, hex values per mode, usage rules, contrast table
+├── tokens.css        # palette as CSS custom properties (--color-primary, ...)
+├── logo.md           # logo concept, which file to use where, clear space, minimum size, do/don't
+└── logo/
+    ├── *.svg         # logo, logo-dark, logo-stacked, logo-mark(-dark), logo-mono-black/white, favicon, app-icon
+    ├── preview.html  # every logo file on light, mid and dark backgrounds and at small sizes
+    ├── concepts/     # the proposed concepts, kept as a record
+    └── source/       # scripts that generate the SVGs, with a README on how to rebuild them
+```
+
+Mockups are not stored here: they live in the Claude Design canvas.
 
 ## Adding a project
 
