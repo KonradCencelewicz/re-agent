@@ -14,6 +14,7 @@ Each researched app lives in `projects/<project-slug>/` with these base files:
 - `backlog.json`: the MVP goal and the proposed features that came out of the research, by stage (`mvp`, `next`, `later`) and order.
 - `competition.json`: competing apps you have found, the features each one offers, a feature comparison and takeaways. Competitor findings should feed into the features in `backlog.json`.
 - `literature.json`: books, articles, papers and other sources that build knowledge about the app's domain.
+- `design/` (optional, not part of the base files; created when a design skill first runs): the app's design system (for example `colors.md` and `tokens.css` from the `ux-color-palette` skill). Design results go here, never in a skill folder or the app's repo.
 - Other research notes (for example a naming study) can be added to a project's folder as Markdown files.
 
 The format of the four JSON files is defined by the JSON Schemas in `schemas/`. **Read `schemas/README.md` before writing any of them**: it has the rules for ids, dates, text, cross references and `addedBy`. After every change, validate with:
