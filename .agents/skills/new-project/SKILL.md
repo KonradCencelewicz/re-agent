@@ -1,7 +1,7 @@
 ---
 name: new-project
 description: Create a new research project under projects/<project-name>/ with the base JSON data files (project.json, backlog.json, competition.json, literature.json) from templates. Always asks the user about the app first (description is required; target users, goals, tech stack and the rest are optional, and Claude proposes answers for the skipped ones). Use when the user asks to add, create, start or set up a new project or app to research.
-argument-hint: <project-name> [github-url]
+argument-hint: '"<project name>" ["<description>"] [github-url]'
 ---
 
 # New project
@@ -9,12 +9,17 @@ argument-hint: <project-name> [github-url]
 Scaffold a new research project in `projects/` from the JSON templates in `.agents/skills/new-project/templates/`.
 Read `schemas/README.md` first: it has the rules for writing the data files.
 
-Arguments: `$ARGUMENTS` (first word is the project name, an optional second word is the GitHub URL).
+Arguments: `$ARGUMENTS`
+- `"<project name>"`: the name of the app, in quotes if it has more than one word.
+- `"<description>"` (optional): what the app does and what problem it solves.
+- `github-url` (optional): the argument that starts with `http://` or `https://`, even when there is no description.
+If the user describes the app in plain words, take the name and the description from the sentence.
 
 ## Steps
 
 1. **Get the inputs.**
    - Project name: from the arguments. If missing, ask the user.
+   - Description: from the arguments. If missing, don't ask yet: it is the first question in step 4.
    - GitHub repository URL: from the arguments. If missing, ask the user for it. If the user has no repo
      yet, use `null` and remind them that `project.json` needs the link before feature research can start.
 
@@ -25,8 +30,8 @@ Arguments: `$ARGUMENTS` (first word is the project name, an optional second word
 3. **Check that the project does not exist.** If `projects/<slug>/` already exists, stop and tell
    the user. Never overwrite existing research files.
 
-4. **Ask about the app.** Always ask these questions, in one message, even when the arguments give a name and
-   a URL. Skip only the questions the user has already answered in this conversation.
+4. **Ask about the app.** Always ask these questions, in one message, even when the arguments give a name, a
+   description and a URL. Skip only the questions already answered in the arguments or in this conversation.
    1. **Description (required):** what the app does and what problem it solves.
    2. **Target users:** who the app is for.
    3. **Goals:** what the app should achieve for its users.
@@ -36,8 +41,9 @@ Arguments: `$ARGUMENTS` (first word is the project name, an optional second word
    7. **Knowledge base:** books, methods or sources the app is based on, if any.
    Tell the user that only the description is required, and that for any question they skip you will
    propose an answer.
-   - **Description is mandatory.** Do not create any files until the user has given it. If the answer is too
-     vague to say what the app does (for example only "a habit app"), ask one follow-up question.
+   - **Description is mandatory.** Do not create any files until the user has given it. If the answer or the
+     description from the arguments is too vague to say what the app does (for example only "a habit app"),
+     ask one follow-up question.
    - **Proposals for skipped questions.** For each of questions 2 to 7 that the user skipped, propose an
      answer that follows from the description (and from the GitHub repository, if there is one: read its
      README with `WebFetch`). Show all proposals in one message, clearly marked as proposals, and ask the
