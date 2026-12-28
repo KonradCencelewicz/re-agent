@@ -27,6 +27,7 @@ design/
 ├── colors.md              # ux-color-palette: roles, hex values per mode, usage rules, verified contrast table
 ├── tokens.css             # ux-color-palette: CSS custom properties named by role (--color-primary, ...)
 ├── logo.md                # ux-logo: concept, which file to use where, colors, clear space, min size, do/don't
+├── images/<image-name>/   # ux-responsive-images: AVIF/WebP per width, fallback, snippet.html, manifest.json
 └── logo/                  # ux-logo
     ├── logo.svg           # primary lockup, light backgrounds
     ├── logo-dark.svg      # primary lockup, dark backgrounds
@@ -43,6 +44,7 @@ design/
 - Hex values are uppercase `#RRGGBB` and must match between `colors.md`, `tokens.css` and the logo files.
   A new color is added through `ux-color-palette` first, never directly in a logo or mockup.
 - Change logo files by editing the scripts in `logo/source/` and rebuilding, not by hand-editing the SVGs.
+- Change image variants by running the `ux-responsive-images` script again, not by hand-editing them.
 - Mockups are not stored here: they live in the project's Claude Design canvas (`designUrl` in `project.json`), made
   by the `design-feature` skill, and use the colors from `tokens.css` and the logo from `logo/`.
 - Decisions such as the chosen palette or logo are also recorded in `project.json` `decisions`.
