@@ -65,6 +65,9 @@ The agent can also build a project's visual identity. Each step builds on the on
 3. **Mockups** (`design-feature`, Claude only): designs backlog features as pages of the project's Claude Design
    canvas (linked as `designUrl` in `project.json`), using the palette and the logo.
 
+**Responsive images** (`ux-responsive-images`) can run at any time: it turns one large image into small AVIF and WebP
+files for different screen sizes, with a `<picture>` snippet to paste into the app. It needs Python with Pillow 11.3+.
+
 Results are stored in `projects/<project-slug>/design/`:
 
 ```
@@ -72,6 +75,7 @@ design/
 ├── colors.md         # palette: roles, hex values per mode, usage rules, contrast table
 ├── tokens.css        # palette as CSS custom properties (--color-primary, ...)
 ├── logo.md           # logo concept, which file to use where, clear space, minimum size, do/don't
+├── images/           # one folder per image: variants by width, snippet.html, manifest.json
 └── logo/
     ├── *.svg         # logo, logo-dark, logo-stacked, logo-mark(-dark), logo-mono-black/white, favicon, app-icon
     ├── preview.html  # every logo file on light, mid and dark backgrounds and at small sizes
