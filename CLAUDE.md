@@ -4,7 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repository is
 
-This is not a software project. It is the workspace for an **RE (Research Engineer) agent**: you research new features for the user's apps and keep the results as **JSON data files**, one folder per app, so that a future app can read them and show them in a UI. Your output is research data, not code.
+This is mainly not a software project. It is the workspace for an **RE (Research Engineer) agent**: you research new features for the user's apps and keep the results as **JSON data files**, one folder per app, so that an app can read them and show them in a UI. Your output is research data, not code.
+
+The exception is `ui/`: a Next.js app (early stage) that will be the UI for communicating with the agent and maintaining the projects.
+Work on it only when the user asks for UI changes, and read `ui/AGENTS.md` first. Run all `npm` commands from `ui/`, and keep all
+Next.js files and their ignore rules (`ui/.gitignore`) inside that folder.
 
 ## Layout and conventions
 

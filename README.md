@@ -20,9 +20,11 @@ so research for different apps stays separated.
 ```
 re-agent/
 ├── README.md
+├── Makefile                  # shortcuts for running the UI (see "UI" below)
 ├── schemas/                  # JSON Schemas for the research data, plus the writing rules (README.md)
 ├── scripts/
 │   └── validate.py           # checks a project's data against the schemas
+├── ui/                       # Next.js app: the UI for the agent and the projects (see "UI" below)
 └── projects/
     ├── <project-a>/
     │   ├── project.json      # what the app is, goals, tech stack, decisions, link to the GitHub repo
@@ -84,6 +86,22 @@ design/
 ```
 
 Mockups are not stored here: they live in the Claude Design canvas.
+
+## UI
+
+`ui/` contains a Next.js app that will be the UI for communicating with the agent and maintaining the projects.
+It is at an early stage. Run it from the repo root with `make`:
+
+```
+make install    # install the dependencies (first time only)
+make dev        # start the dev server at http://localhost:3000
+make build      # build for production
+make start      # serve the production build (run make build first)
+make lint       # check the code with ESLint
+```
+
+`make` alone lists all commands. Without `make`, run the matching `npm` commands inside `ui/`
+(for example `npm run dev`).
 
 ## Adding a project
 
