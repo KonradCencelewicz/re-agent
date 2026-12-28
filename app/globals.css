@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: #5941A9;
+  --color-primary-hover: #483390;
+  --color-primary-active: #382674;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #6D72C3;
+  --color-secondary-hover: #5B60B0;
+  --color-secondary-active: #4A4E98;
+  --color-on-secondary: #FFFFFF;
+  --color-accent: #E5D4ED;
+  --color-accent-hover: #DAC4E5;
+  --color-accent-active: #CEB3DC;
+  --color-on-accent: #1D1128;
+  --color-brand: #5941A9;
+  --color-brand-soft: #E5D4ED;
+  --color-background: #F8F5FA;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #FBF8FC;
+  --color-border: #E5D4ED;
+  --color-border-strong: #8A7A98;
+  --color-text: #1D1128;
+  --color-text-muted: #514F59;
+  --color-success: #166534;
+  --color-success-icon: #16A34A;
+  --color-success-subtle: #DCFCE7;
+  --color-warning: #92400E;
+  --color-warning-subtle: #FEF3C7;
+  --color-error: #B91C1C;
+  --color-error-icon: #DC2626;
+  --color-error-subtle: #FEE2E2;
+  --color-info: #1F5F99;
+  --color-info-subtle: #E0EFFB;
+  --color-focus: #5941A9;
+  --color-disabled-bg: #EEE8F1;
+  --color-disabled-text: #A198A9;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    --color-primary: #B9A8F0;
+    --color-primary-hover: #CABDF5;
+    --color-primary-active: #DAD1F9;
+    --color-on-primary: #1D1128;
+    --color-secondary: #A3A7E4;
+    --color-secondary-hover: #B7BAEB;
+    --color-secondary-active: #CBCDF2;
+    --color-on-secondary: #1D1128;
+    --color-accent: #46345F;
+    --color-accent-hover: #533F70;
+    --color-accent-active: #604A80;
+    --color-on-accent: #F5EFF8;
+    --color-brand: #5941A9;
+    --color-brand-soft: #E5D4ED;
+    --color-background: #1D1128;
+    --color-surface: #291B37;
+    --color-surface-muted: #342545;
+    --color-border: #46345F;
+    --color-border-strong: #8F7FA3;
+    --color-text: #F5EFF8;
+    --color-text-muted: #BDB3C7;
+    --color-success: #7DDC9F;
+    --color-success-icon: #7DDC9F;
+    --color-success-subtle: #163A26;
+    --color-warning: #F5BE62;
+    --color-warning-subtle: #43300F;
+    --color-error: #FDA4A4;
+    --color-error-icon: #FDA4A4;
+    --color-error-subtle: #4C1B22;
+    --color-info: #8EC5F0;
+    --color-info-subtle: #17324B;
+    --color-focus: #E5D4ED;
+    --color-disabled-bg: #342545;
+    --color-disabled-text: #776A87;
   }
 }
 
+[data-theme="dark"] {
+  --color-primary: #B9A8F0;
+  --color-primary-hover: #CABDF5;
+  --color-primary-active: #DAD1F9;
+  --color-on-primary: #1D1128;
+  --color-secondary: #A3A7E4;
+  --color-secondary-hover: #B7BAEB;
+  --color-secondary-active: #CBCDF2;
+  --color-on-secondary: #1D1128;
+  --color-accent: #46345F;
+  --color-accent-hover: #533F70;
+  --color-accent-active: #604A80;
+  --color-on-accent: #F5EFF8;
+  --color-brand: #5941A9;
+  --color-brand-soft: #E5D4ED;
+  --color-background: #1D1128;
+  --color-surface: #291B37;
+  --color-surface-muted: #342545;
+  --color-border: #46345F;
+  --color-border-strong: #8F7FA3;
+  --color-text: #F5EFF8;
+  --color-text-muted: #BDB3C7;
+  --color-success: #7DDC9F;
+  --color-success-icon: #7DDC9F;
+  --color-success-subtle: #163A26;
+  --color-warning: #F5BE62;
+  --color-warning-subtle: #43300F;
+  --color-error: #FDA4A4;
+  --color-error-icon: #FDA4A4;
+  --color-error-subtle: #4C1B22;
+  --color-info: #8EC5F0;
+  --color-info-subtle: #17324B;
+  --color-focus: #E5D4ED;
+  --color-disabled-bg: #342545;
+  --color-disabled-text: #776A87;
+}
+
 body {
-  background: var(--background);
+  background: var(--color-primary);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
