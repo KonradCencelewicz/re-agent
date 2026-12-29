@@ -27,6 +27,7 @@ Arguments: `$ARGUMENTS`
    - `competition.json`: competitors' `ideas`, the `comparison` rows and the `takeaways`
      (especially `expected-feature`, `gap` and `differentiator`).
    - `literature.json`: each source's `keyIdeas` and `relevance`.
+   - `feedback.json` (if it exists): user problems, their `strength` and `ideas`.
    - `backlog.json`: the existing `mvpGoal` and `features`, so you don't repeat or overwrite them.
    - Any other notes in the project folder.
 
@@ -49,6 +50,7 @@ Arguments: `$ARGUMENTS`
    - the description and goals in `project.json`,
    - the competitors' `ideas` and the `takeaways` in `competition.json`,
    - the `keyIdeas` and `relevance` in `literature.json`,
+   - the findings and their `ideas` in `feedback.json`, if it exists,
    - the existing `features` in `backlog.json`.
 
 6. **Sort the candidates.** Put each feature into exactly one `stage`:
@@ -70,6 +72,7 @@ Arguments: `$ARGUMENTS`
      - `description`, and `details` for sub-points.
      - `why` (the user problem it solves) and `sources`: references to what backs it, for example
        `{"type": "competitor", "id": "become"}`, `{"type": "literature", "id": "lally-2010-habits"}`,
+       `{"type": "feedback", "id": "losing-a-streak-when-sick"}`,
        `{"type": "project"}` or `{"type": "user"}`. Use only ids that exist in the other files.
      - `fitWithCodebase`, `effort` (`S`, `M` or `L`). `why`, `fitWithCodebase` and `effort` are required for
        `mvp` and `next`. A `later` idea needs only a one-sentence `description`, `sources`, and `effort: null`.

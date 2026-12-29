@@ -31,6 +31,7 @@ re-agent/
     │   ├── backlog.json      # MVP goal and researched features (mvp / next / later)
     │   ├── competition.json  # competing apps, feature comparison, takeaways
     │   ├── literature.json   # books, articles, papers about the domain
+    │   ├── feedback.json     # optional: what real users complain about and ask for
     │   ├── design/           # optional: color palette, logo (see "Design" below)
     │   └── ...               # other research notes for this project (Markdown)
     └── <project-b>/
@@ -45,6 +46,8 @@ re-agent/
 - **`backlog.json`** – the MVP goal and the proposed features resulting from the research.
 - **`competition.json`** – competing apps found by the agent, the features each one offers, and a comparison.
 - **`literature.json`** – books, articles, papers and other sources that build knowledge about the app's domain.
+- **`feedback.json`** – optional; what real users complain about, ask for, work around and like (from reviews, forums,
+  GitHub issues or your own interview notes), grouped by problem. Created by the `research-users` skill.
 - **`design/`** – optional; the app's design system (color palette, logo), created by the design skills.
 - Additional files (research notes, etc.) can be added per project as needed.
 

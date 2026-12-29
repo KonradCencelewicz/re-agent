@@ -30,6 +30,7 @@ Arguments: `$ARGUMENTS` (the project name or slug).
    - the project name and its `githubUrl`,
    - the files that will be deleted, with a short summary of how much research they hold (for example the
      number of features in `backlog.json`, competitors in `competition.json`, sources in `literature.json`,
+     findings in `feedback.json` if it exists,
      and any extra Markdown notes),
    - that the deletion is permanent, because `projects/` is not tracked by git.
 

@@ -7,9 +7,10 @@ Usage:
 
 Checks:
   1. Each of project.json, backlog.json, competition.json, literature.json exists and matches its schema.
+     feedback.json is optional and checked only when it exists.
   2. Ids are unique inside each list.
-  3. Cross references point to existing ids (backlog sources and dependsOn, comparison and takeaway
-     competitor ids), and the "project" field matches the folder name.
+  3. Cross references point to existing ids (backlog sources and dependsOn, comparison, takeaway
+     and feedback competitor ids), and the "project" field matches the folder name.
 
 Exit code 0 when everything is valid, 1 otherwise. Needs the `jsonschema` package.
 """
@@ -23,6 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCHEMAS = ROOT / "schemas"
 PROJECTS = ROOT / "projects"
 FILES = ["project", "backlog", "competition", "literature"]
+OPTIONAL_FILES = ["feedback"]
 
 
 def load_json(path, errors):
@@ -53,7 +55,7 @@ def validate_project(slug):
         return [f"projects/{slug}/ does not exist"]
 
     data = {}
-    for name in FILES:
+    for name in FILES + [n for n in OPTIONAL_FILES if (folder / f"{n}.json").exists()]:
         doc = load_json(folder / f"{name}.json", errors)
         if doc is None:
             continue
@@ -67,12 +69,13 @@ def validate_project(slug):
     # The project's identity must match the folder.
     if "project" in data and data["project"].get("slug") != slug:
         errors.append(f"project.json: slug '{data['project'].get('slug')}' does not match folder '{slug}'")
-    for name in ["backlog", "competition", "literature"]:
+    for name in ["backlog", "competition", "literature", "feedback"]:
         if name in data and data[name].get("project") != slug:
             errors.append(f"{name}.json: project '{data[name].get('project')}' does not match folder '{slug}'")
 
     competitor_ids = set()
     literature_ids = set()
+    feedback_ids = set()
     if "competition" in data:
         comp = data["competition"]
         competitor_ids = check_unique(comp.get("competitors"), "competition.json competitors", errors)
@@ -88,6 +91,14 @@ def validate_project(slug):
                     errors.append(f"competition.json: takeaway '{t.get('id')}' names unknown competitor '{cid}'")
     if "literature" in data:
         literature_ids = check_unique(data["literature"].get("sources"), "literature.json sources", errors)
+    if "feedback" in data:
+        findings = data["feedback"].get("findings", [])
+        feedback_ids = check_unique(findings, "feedback.json findings", errors)
+        for finding in findings:
+            for ev in finding.get("evidence", []):
+                cid = ev.get("competitorId")
+                if cid is not None and "competition" in data and cid not in competitor_ids:
+                    errors.append(f"feedback.json: finding '{finding.get('id')}' names unknown competitor '{cid}'")
     if "backlog" in data:
         features = data["backlog"].get("features", [])
         feature_ids = check_unique(features, "backlog.json features", errors)
@@ -100,6 +111,8 @@ def validate_project(slug):
                     errors.append(f"backlog.json: feature '{f.get('id')}' cites unknown competitor '{ref_id}'")
                 if kind == "literature" and "literature" in data and ref_id not in literature_ids:
                     errors.append(f"backlog.json: feature '{f.get('id')}' cites unknown literature source '{ref_id}'")
+                if kind == "feedback" and ref_id not in feedback_ids:
+                    errors.append(f"backlog.json: feature '{f.get('id')}' cites unknown feedback finding '{ref_id}'")
             for dep in f.get("dependsOn", []):
                 if dep not in feature_ids:
                     errors.append(f"backlog.json: feature '{f.get('id')}' depends on unknown feature '{dep}'")

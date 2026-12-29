@@ -18,6 +18,7 @@ Each researched app lives in `projects/<project-slug>/` with these base files:
 - `backlog.json`: the MVP goal and the proposed features that came out of the research, by stage (`mvp`, `next`, `later`) and order.
 - `competition.json`: competing apps you have found, the features each one offers, a feature comparison and takeaways. Competitor findings should feed into the features in `backlog.json`.
 - `literature.json`: books, articles, papers and other sources that build knowledge about the app's domain.
+- `feedback.json` (optional, not part of the base files; created when the `research-users` skill first runs): what real users complain about, ask for, work around and like, grouped by problem with links. Findings can back features in `backlog.json`. Never record names or usernames in it.
 - `design/` (optional, not part of the base files; created when a design skill first runs): the app's design system. Design results go here, never in a skill folder or the app's repo. See **Design folder** below.
 - Other research notes (for example a naming study) can be added to a project's folder as Markdown files.
 
@@ -53,7 +54,7 @@ design/
   by the `design-feature` skill, and use the colors from `tokens.css` and the logo from `logo/`.
 - Decisions such as the chosen palette or logo are also recorded in `project.json` `decisions`.
 
-The format of the four JSON files is defined by the JSON Schemas in `schemas/`. **Read `schemas/README.md` before writing any of them**: it has the rules for ids, dates, text, cross references and `addedBy`. After every change, validate with:
+The format of these JSON files is defined by the JSON Schemas in `schemas/`. **Read `schemas/README.md` before writing any of them**: it has the rules for ids, dates, text, cross references and `addedBy`. After every change, validate with:
 
 ```
 python3 scripts/validate.py <project-slug>    # or --all

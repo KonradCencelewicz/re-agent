@@ -53,6 +53,7 @@ Arguments: `$ARGUMENTS`
    - `competition.json` and `literature.json`: the entries the feature's `sources` point to. Use how competitors
      present the feature (what to copy, what users complain about) and the ideas from the literature
      (for example the wording and the concepts the app is based on).
+   - `feedback.json` (if it exists): the findings the feature's `sources` point to, so the design solves those problems.
    - If `githubUrl` is set, use `WebFetch` on the repository to look for an existing UI (screens, theme, colors,
      component library) the design should match.
 
@@ -180,5 +181,5 @@ Arguments: `$ARGUMENTS`
 - Never invent competitor features or research facts in the brief or the design notes.
 - Files this skill may change: in `project.json` only `designUrl` (and `lastUpdated`); in `backlog.json` only
   the designed feature's `designs` list, its `updated` date and the file's `lastUpdated` (step 6). Do not
-  change `competition.json` or `literature.json`.
+  change `competition.json`, `literature.json` or `feedback.json`.
 - Do not change `.gitignore` or run git commands that change the repository.

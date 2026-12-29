@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "feedback.schema.json",
+  "title": "Feedback",
+  "description": "What real users complain about, ask for, work around and like, grouped by problem. Optional file, stored as projects/<slug>/feedback.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "project", "lastUpdated", "findings"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "project": { "$ref": "#/$defs/id", "description": "The project's slug." },
+    "lastUpdated": { "$ref": "#/$defs/date" },
+    "findings": {
+      "type": "array",
+      "description": "One entry per user problem, request, workaround or liked thing, most important first.",
+      "items": { "$ref": "#/$defs/finding" }
+    }
+  },
+  "$defs": {
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "text": { "type": "string", "minLength": 1 },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "text", "verbatim"],
+      "properties": {
+        "source": {
+          "enum": ["app-store", "google-play", "reddit", "forum", "github", "review-site", "social", "interview", "other"],
+          "description": "Where the user said it. interview = interviews, surveys or messages the user of this repo provided."
+        },
+        "url": { "type": "string", "format": "uri", "description": "Page where it can be read. Required for everything except interview." },
+        "text": { "$ref": "#/$defs/text", "description": "A short quote or a paraphrase of what one person said. No names or usernames." },
+        "verbatim": { "type": "boolean", "description": "true = exact quote in its original language, false = paraphrase or translation." },
+        "competitorId": { "$ref": "#/$defs/id", "description": "The app it is about, when that app is in competition.json." },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+          "description": "When it was written, as exact as the page gives it. Omit when unknown."
+        }
+      },
+      "if": { "properties": { "source": { "const": "interview" } } },
+      "else": { "required": ["url"] }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "title", "summary", "strength", "evidence", "tags", "addedBy", "added", "updated"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id", "description": "Kebab-case of the problem, for example \"losing-a-streak-when-sick\"." },
+        "kind": {
+          "enum": ["pain", "request", "workaround", "praise"],
+          "description": "pain = something that annoys or blocks users, request = something they ask for, workaround = how they solve it today without a good tool, praise = something they like and would miss."
+        },
+        "title": { "$ref": "#/$defs/text" },
+        "summary": { "$ref": "#/$defs/text", "description": "The problem behind the comments, in one or two sentences." },
+        "who": { "$ref": "#/$defs/text", "description": "Which users say it, when the evidence shows it." },
+        "strength": {
+          "enum": ["strong", "moderate", "weak"],
+          "description": "strong = 5 or more people on at least 2 sites, moderate = 3 or more people, weak = 1 or 2 people."
+        },
+        "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" }, "description": "One entry per person." },
+        "relevance": { "$ref": "#/$defs/text", "description": "What it means for this app." },
+        "ideas": { "type": "array", "items": { "$ref": "#/$defs/text" }, "description": "Possible features that would solve it." },
+        "caveats": { "type": "array", "items": { "$ref": "#/$defs/text" }, "description": "Limits, for example old reviews or a problem that was fixed since." },
+        "tags": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "addedBy": { "enum": ["user", "claude"] },
+        "added": { "$ref": "#/$defs/date" },
+        "updated": { "$ref": "#/$defs/date" }
+      }
+    }
+  }
+}

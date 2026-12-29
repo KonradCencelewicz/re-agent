@@ -9,8 +9,10 @@ The JSON Schemas in this folder are the contract between the skills that write t
 | `backlog.json` | `backlog.schema.json` | The MVP goal and all proposed features (MVP, Next, Later) |
 | `competition.json` | `competition.schema.json` | Competing apps, the feature comparison, takeaways |
 | `literature.json` | `literature.schema.json` | Books, articles, papers and other sources |
+| `feedback.json` (optional) | `feedback.schema.json` | What real users complain about, ask for, work around and like, grouped by problem |
 
-Empty starting files are in `.agents/skills/new-project/templates/`. Other research notes (for example a naming study)
+Empty starting files are in `.agents/skills/new-project/templates/`. `feedback.json` is not created with the project:
+the `research-users` skill adds it from its own `templates/` folder the first time it runs. Other research notes (for example a naming study)
 can still be Markdown files in the project folder.
 
 ## Rules for writing the data
@@ -31,13 +33,14 @@ can still be Markdown files in the project folder.
   Never delete or rewrite items with `addedBy: "user"`. Ask the user first.
 - **Cross references:**
   - backlog `sources` point to a competitor id (`competition.json`), a literature id (`literature.json`),
+    a finding id (`feedback.json`),
     `project` (`project.json`) or `user` (something the user said).
   - backlog `dependsOn` lists ids of other features.
   - project `designUrl` (optional) is the link to the project's one Claude Design canvas. Each designed feature
     is a page of it, with the feature `id` as the page's id and name.
   - backlog `designs` (optional) holds links to the feature's page: `<designUrl>#page-<feature-id>`. Only the
     `design-feature` skill writes `designUrl` and `designs`.
-  - comparison rows and takeaways use competitor ids.
+  - comparison rows, takeaways and the `competitorId` of feedback evidence use competitor ids.
 - **Sorting:** lists are stored in the order to show them (competitors by `order`, features by `stage` and then
   `order`). When you add or move an item, renumber `order` so it stays 1, 2, 3, ... within its group.
 

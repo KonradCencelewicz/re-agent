@@ -45,12 +45,12 @@
       "required": ["type"],
       "properties": {
         "type": {
-          "enum": ["competitor", "literature", "project", "user"],
-          "description": "competitor = an id in competition.json, literature = an id in literature.json, project = project.json, user = something the user said."
+          "enum": ["competitor", "literature", "feedback", "project", "user"],
+          "description": "competitor = an id in competition.json, literature = an id in literature.json, feedback = a finding id in feedback.json, project = project.json, user = something the user said."
         },
-        "id": { "$ref": "#/$defs/id", "description": "Required for competitor and literature." }
+        "id": { "$ref": "#/$defs/id", "description": "Required for competitor, literature and feedback." }
       },
-      "if": { "properties": { "type": { "enum": ["competitor", "literature"] } } },
+      "if": { "properties": { "type": { "enum": ["competitor", "literature", "feedback"] } } },
       "then": { "required": ["type", "id"] }
     },
     "feature": {

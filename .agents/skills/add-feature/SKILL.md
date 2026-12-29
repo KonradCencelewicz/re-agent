@@ -31,6 +31,7 @@ streak when they are sick"), take the name and the description from the sentence
    - `backlog.json`: the `mvpGoal` and all `features`.
    - `competition.json`: competitors' `keyFeatures` and `ideas`, the `comparison` rows and the `takeaways`.
    - `literature.json`: each source's `keyIdeas` and `relevance`.
+   - `feedback.json` (if it exists): user problems, their `strength` and `ideas`.
 
 3. **Check for duplicates.** Look for a feature in `backlog.json` with the same or a very similar idea (compare
    titles, descriptions and details, not only ids). If one exists, show it to the user and ask whether to
@@ -54,7 +55,7 @@ streak when they are sick"), take the name and the description from the sentence
    Record only what a source confirms. Write down the URL of each fact you use.
 
 6. **Record new sources (only if needed).** A feature's `sources` may point only to ids that exist in
-   `competition.json` or `literature.json`. If an important fact comes from an app or a source that is not
+   `competition.json`, `literature.json` or `feedback.json`. If an important fact comes from an app or a source that is not
    recorded yet:
    - for an app, add it to `competition.json` as the `research-competition` skill describes for named apps
      (`.agents/skills/research-competition/SKILL.md`, steps 4 and 5);
@@ -86,7 +87,7 @@ streak when they are sick"), take the name and the description from the sentence
      and say so in the report.
    - `details`: sub-points: how it works, its simplest version, options found in the research, risks.
    - `why`: the user problem it solves. Required for `mvp` and `next`.
-   - `sources`: always `{"type": "user"}` (the user proposed it), plus every competitor and literature id that
+   - `sources`: always `{"type": "user"}` (the user proposed it), plus every competitor, literature and feedback id that
      backs it, and `{"type": "project"}` if it serves a goal in `project.json`.
    - `fitWithCodebase` from step 4. Required for `mvp` and `next`.
    - `effort`: `S`, `M` or `L` from the code check and the research. `null` is allowed only for `later`.

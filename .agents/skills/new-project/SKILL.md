@@ -72,7 +72,7 @@ If the user describes the app in plain words, take the name and the description 
 
 7. **Report.** List the created files and show what went into `project.json`, marking which answers were
    accepted proposals and which fields are still empty. Suggest the next steps: the `research-literature`
-   and `research-competition` skills, then MVP feature research with the `define-mvp` skill.
+   and `research-competition` skills, then `research-users`, then MVP feature research with the `define-mvp` skill.
 
 ## Rules
 
