@@ -106,6 +106,24 @@ make lint       # check the code with ESLint
 `make` alone lists all commands. Without `make`, run the matching `npm` commands inside `ui/`
 (for example `npm run dev`).
 
+## Git hooks
+
+[Husky](https://typicode.github.io/husky/) runs these checks on every commit. The hooks are in `ui/.husky/`:
+
+- **`pre-commit`**: lints the UI code with ESLint.
+- **`commit-msg`**: checks the commit message with commitlint. Messages must follow
+  [Conventional Commits](https://www.conventionalcommits.org/), for example `feat(ui): add project list`.
+
+`make install` sets the hooks up, so run it once after cloning, even if you don't work on the UI. To check that
+they are active:
+
+```
+git config core.hooksPath    # should print ui/.husky/_
+```
+
+If it prints nothing, run `npm --prefix ui run prepare` from the repo root. To skip the hooks for one commit,
+use `git commit --no-verify`.
+
 ## Adding a project
 
 Ask the agent to add a new project. It will create `projects/<project-slug>/` with the base files
