@@ -18,7 +18,7 @@ Each researched app lives in `projects/<project-slug>/` with these base files:
 - `backlog.json`: the MVP goal and the proposed features that came out of the research, by stage (`mvp`, `next`, `later`) and order.
 - `competition.json`: competing apps you have found, the features each one offers, a feature comparison and takeaways. Competitor findings should feed into the features in `backlog.json`.
 - `literature.json`: books, articles, papers and other sources that build knowledge about the app's domain.
-- `feedback.json` (optional, not part of the base files; created when the `research-users` skill first runs): what real users complain about, ask for, work around and like, grouped by problem with links. Findings can back features in `backlog.json`. Never record names or usernames in it.
+- `feedback.json` (optional, not part of the base files; created when the `research-user-feedback` skill first runs): what real users complain about, ask for, work around and like, grouped by problem with links. Findings can back features in `backlog.json`. Never record names or usernames in it.
 - `design/` (optional, not part of the base files; created when a design skill first runs): the app's design system. Design results go here, never in a skill folder or the app's repo. See **Design folder** below.
 - Other research notes (for example a naming study) can be added to a project's folder as Markdown files.
 
@@ -71,12 +71,22 @@ Before proposing features, use `githubUrl` in `project.json` to check the app's 
 
 The skill instructions (and the `new-project` templates) live in `.agents/skills/<skill>/`. Each `.claude/skills/<skill>/SKILL.md` is a symlink to `../../../.agents/skills/<skill>/SKILL.md`, so Claude Code finds the skill while the file itself lives in `.agents/`. Always edit the files in `.agents/`. When you add a skill, create it in `.agents/skills/<skill>/` and add the same kind of symlink in `.claude/skills/<skill>/`.
 
-Create that symlink with Windows `mklink`, not with `ln -s`: links made by `ln -s` in WSL on this drive cannot be read by Windows Git (`Function not implemented`). Windows Developer Mode must be on. From the repo root in WSL:
+How to create that symlink depends on where the repo is checked out (`pwd` shows it). Run the commands from the repo root.
 
-```
-cd .claude/skills/<skill>
-/mnt/c/Windows/System32/cmd.exe /c 'mklink SKILL.md ..\..\..\.agents\skills\<skill>\SKILL.md'
-```
+- **Linux filesystem** (for example `/home/...` in WSL): use `ln -s`.
+
+  ```
+  mkdir -p .claude/skills/<skill>
+  ln -s ../../../.agents/skills/<skill>/SKILL.md .claude/skills/<skill>/SKILL.md
+  ```
+
+- **Windows drive** (`/mnt/c/...` in WSL): use Windows `mklink`, not `ln -s`. Links made there by `ln -s` cannot be read by Windows Git (`Function not implemented`). Windows Developer Mode must be on.
+
+  ```
+  mkdir -p .claude/skills/<skill>
+  cd .claude/skills/<skill>
+  /mnt/c/Windows/System32/cmd.exe /c 'mklink SKILL.md ..\..\..\.agents\skills\<skill>\SKILL.md'
+  ```
 
 Git also needs `core.symlinks` set to `true` in this repo, otherwise a checkout can replace the links with plain text files.
 
