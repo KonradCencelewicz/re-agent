@@ -47,7 +47,7 @@ re-agent/
 - **`competition.json`** – competing apps found by the agent, the features each one offers, and a comparison.
 - **`literature.json`** – books, articles, papers and other sources that build knowledge about the app's domain.
 - **`feedback.json`** – optional; what real users complain about, ask for, work around and like (from reviews, forums,
-  GitHub issues or your own interview notes), grouped by problem. Created by the `research-users` skill.
+  GitHub issues or your own interview notes), grouped by problem. Created by the `research-user-feedback` skill.
 - **`design/`** – optional; the app's design system (color palette, logo), created by the design skills.
 - Additional files (research notes, etc.) can be added per project as needed.
 

@@ -12,7 +12,7 @@ The JSON Schemas in this folder are the contract between the skills that write t
 | `feedback.json` (optional) | `feedback.schema.json` | What real users complain about, ask for, work around and like, grouped by problem |
 
 Empty starting files are in `.agents/skills/new-project/templates/`. `feedback.json` is not created with the project:
-the `research-users` skill adds it from its own `templates/` folder the first time it runs. Other research notes (for example a naming study)
+the `research-user-feedback` skill adds it from its own `templates/` folder the first time it runs. Other research notes (for example a naming study)
 can still be Markdown files in the project folder.
 
 ## Rules for writing the data

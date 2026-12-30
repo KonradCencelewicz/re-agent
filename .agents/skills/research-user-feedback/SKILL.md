@@ -1,10 +1,10 @@
 ---
-name: research-users
+name: research-user-feedback
 description: Search the internet for what real users complain about, ask for, work around and like (app store reviews, Reddit, forums, GitHub issues, review sites) and record it, grouped by problem with links, in projects/<project-name>/feedback.json. Can also focus on the users of named apps, or record interview notes and survey answers the user provides. Use when the user asks to research users, user feedback, reviews, complaints, pain points, needs or feature requests for a project, or to add interview notes.
 argument-hint: <project-name> [--app "<app name>"]... [topic, e.g. "losing streaks"]
 ---
 
-# Research users
+# Research user feedback
 
 Find out what real users of apps like this one struggle with and want, and record it in
 `projects/<project-name>/feedback.json`.
@@ -32,7 +32,7 @@ skip step 3 and use them as the evidence, with `source: "interview"`. Search the
      given, search by the problem the app solves, and suggest the `research-competition` skill in the report.
    - `backlog.json`: which features are already proposed.
    - `feedback.json`: which findings are already recorded. If the file does not exist, create it from
-     `.agents/skills/research-users/templates/feedback.json`, replacing `{{PROJECT_SLUG}}` and `{{DATE}}` (today).
+     `.agents/skills/research-user-feedback/templates/feedback.json`, replacing `{{PROJECT_SLUG}}` and `{{DATE}}` (today).
 
 3. **Search.** Use `WebSearch` for the named apps, or for the main competitors (direct ones first) and the problem itself:
    - **Reviews:** App Store and Google Play pages, and review sites such as G2, Capterra or Trustpilot.
