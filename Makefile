@@ -18,3 +18,6 @@ start: ## Serve the production build (run make build first)
 
 lint: ## Lint the UI code
 	npm --prefix ui run lint
+
+test: ## Test the code
+	npm --prefix ui run test
