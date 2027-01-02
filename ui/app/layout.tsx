@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "RE-Agent app",
-  description: "Agent supported your projects from the scratch. 100% open source.",
+  title: {
+    default: "RE-Agent",
+    template: "%s | RE-Agent",
+  },
+  description: "Research new features for your apps and manage the results.",
+  icons: {
+    icon: "/logo/favicon.svg",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
